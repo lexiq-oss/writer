@@ -1,0 +1,102 @@
+# Installs a release, usually a hidden draft, on real machines and uses it like a new user would.
+# A release is made public only after this passes.
+name: Launch check
+run-name: Launch check ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.0.1-beta
+        required: true
+permissions:
+  contents: write # needed to read draft releases
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows installer, os: windows-latest, file: windows-x64.exe }
+          - { name: Windows portable, os: windows-latest, file: windows-x64.zip }
+          - { name: Ubuntu 22.04 deb, os: ubuntu-22.04, file: linux-amd64.deb }
+          - { name: Ubuntu 24.04 deb, os: ubuntu-24.04, file: linux-amd64.deb }
+          - { name: Linux portable, os: ubuntu-22.04, file: linux-x64.tar.gz }
+          - { name: Mac Apple silicon, os: macos-15, file: arm64.dmg }
+          - { name: Mac Intel, os: macos-15-intel, file: x64.dmg }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      TAG: ${{ inputs.tag }}
+      FILE: ${{ matrix.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir download && cd download
+          name="lexiq-writer-${TAG#v}-$FILE"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$name" -p SHA256SUMS.txt
+          grep "  $name\$" SHA256SUMS.txt > one.txt
+          if command -v sha256sum >/dev/null; then sha256sum -c one.txt; else shasum -a 256 -c one.txt; fi
+          echo "PACKAGE=$PWD/$name" >> "$GITHUB_ENV"
+      - uses: r-lib/actions/setup-tinytex@v2
+      - name: Install on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if ($env:FILE -like '*.zip') {
+            Expand-Archive "download/lexiq-writer-$($env:TAG.Substring(1))-$env:FILE" "$env:RUNNER_TEMP/app"
+            $root = "$env:RUNNER_TEMP/app"
+          } else {
+            Start-Process -Wait "download/lexiq-writer-$($env:TAG.Substring(1))-$env:FILE" -ArgumentList '/S'
+            $root = "$env:LOCALAPPDATA/Programs"
+          }
+          $exe = Get-ChildItem $root -Recurse -Filter 'Lexiq Writer.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'The app was not installed.' }
+          "APP=$($exe.FullName)" | Out-File -Append $env:GITHUB_ENV
+      - name: Install on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          if [[ "$FILE" == *.deb ]]; then
+            sudo apt-get install -y --no-install-recommends "$PACKAGE" xvfb
+            app="/opt/Lexiq Writer/lexiq-writer"
+          else
+            sudo apt-get install -y --no-install-recommends xvfb libgtk-3-0 libnss3 libasound2 libgbm1
+            mkdir "$RUNNER_TEMP/app" && tar -xzf "$PACKAGE" -C "$RUNNER_TEMP/app"
+            app="$(find "$RUNNER_TEMP/app" -name lexiq-writer -type f | head -1)"
+          fi
+          if ldd "$app" | grep 'not found'; then exit 1; fi
+          echo "APP=$app" >> "$GITHUB_ENV"
+      - name: Install on Mac
+        if: runner.os == 'macOS'
+        run: |
+          mkdir mount && hdiutil attach -nobrowse -quiet -mountpoint mount "$PACKAGE"
+          ditto "mount/Lexiq Writer.app" "/Applications/Lexiq Writer.app"
+          hdiutil detach -quiet mount
+          codesign --verify --deep --strict "/Applications/Lexiq Writer.app"
+          echo "APP=/Applications/Lexiq Writer.app/Contents/MacOS/Lexiq Writer" >> "$GITHUB_ENV"
+      - name: Use the app
+        working-directory: tests
+        env:
+          CHECK_TEX: '1'
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          npm install --no-audit --no-fund
+          if [[ "$RUNNER_OS" == Linux ]]; then run="xvfb-run -a"; else run=""; fi
+          $run node launch-check.mjs "$APP" "${TAG#v}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: tests/screenshots
+          if-no-files-found: ignore
+          retention-days: 7
