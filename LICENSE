@@ -1,0 +1,31 @@
+Lexiq Writer License
+
+Copyright (c) 2026 Lexiq. All rights reserved.
+
+Lexiq Writer ("the app") is free to download and use, but it is not open source.
+
+You may:
+  - install and use the app at no charge, for personal, academic or commercial work;
+  - keep copies of the installers for your own backup, or to install the app on
+    computers that you or your organization manage;
+  - link to the official downloads at https://writer.lexiq.app.
+
+You may not, except where the law allows it regardless of this license:
+  - sell, rent or sublicense the app;
+  - distribute modified copies, or host the installers for the public elsewhere;
+  - remove copyright, license or trademark notices;
+  - use the Lexiq names or logos in a way that suggests endorsement.
+
+Your work is yours. This license gives Lexiq no rights in the documents, data or
+other files you create or open with the app.
+
+The app includes third-party components under their own licenses, listed in
+THIRD_PARTY_NOTICES.txt. Those licenses apply to those components, and nothing here
+limits the rights they give you. TeX distributions, Git, AI tools and online services
+that you connect are separate and have their own terms.
+
+THE APP IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, LEXIQ IS NOT LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE APP OR ITS USE, INCLUDING LOST DATA.
+Keep backups of important work.
