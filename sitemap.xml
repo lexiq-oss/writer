@@ -2,4 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://writer.lexiq.app/</loc></url>
   <url><loc>https://writer.lexiq.app/guide/</loc></url>
+  <url><loc>https://writer.lexiq.app/guides/</loc></url>
+  <url><loc>https://writer.lexiq.app/guides/install-latex/</loc></url>
+  <url><loc>https://writer.lexiq.app/guides/overleaf-to-local/</loc></url>
+  <url><loc>https://writer.lexiq.app/guides/undefined-citations/</loc></url>
+  <url><loc>https://writer.lexiq.app/guides/submission-checklist/</loc></url>
+  <url><loc>https://writer.lexiq.app/overleaf-alternative/</loc></url>
 </urlset>
