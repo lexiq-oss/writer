@@ -40,11 +40,38 @@ Promise.all([latest(), mine()]).then(([release, own]) => {
     link.classList.add("yours");
     const get = document.getElementById("get");
     get.href = file.url;
-    get.textContent = `Download for ${own.endsWith(".dmg") ? "Mac" : own.endsWith(".exe") ? "Windows" : "Linux"}`;
+    get.lastElementChild.textContent = `Download for ${own.endsWith(".dmg") ? "Mac" : own.endsWith(".exe") ? "Windows" : "Linux"}`;
   }
   const date = new Date(release.date).toLocaleDateString("en", { year: "numeric", month: "long", day: "numeric" });
   document.getElementById("version").textContent = `Version ${release.version}, released ${date}. Free for Mac, Windows and Linux.`;
 }).catch(() => {});
+
+// The example edit: accept it, reject it, or put it back.
+const demo = document.querySelector(".demo");
+const says = { open: "An example edit. Try it.", accepted: "Applied.", rejected: "Rejected. Nothing changed." };
+demo.addEventListener("click", (e) => {
+  const next = e.target.closest("[data-do]")?.dataset.do;
+  if (!next) return;
+  demo.dataset.state = next;
+  demo.querySelector("[role=status]").textContent = says[next];
+  demo.querySelector(next === "open" ? ".yes" : ".undo").focus({ preventScroll: true });
+});
+
+// Show the screenshot in light or dark.
+const look = document.querySelector(".look");
+const shot = document.querySelector(".window picture");
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const press = (name) => { for (const b of look.children) b.setAttribute("aria-pressed", b.dataset.look === name); };
+press(dark.matches ? "dark" : "light");
+look.hidden = false;
+look.addEventListener("click", async (e) => {
+  const name = e.target.closest("button")?.dataset.look;
+  if (!name) return;
+  press(name);
+  const swap = () => { shot.querySelector("source").media = name === "dark" ? "all" : "not all"; return shot.querySelector("img").decode().catch(() => {}); };
+  if (document.startViewTransition) document.startViewTransition(swap);
+  else swap();
+});
 
 // The nib in the mark follows the pointer.
 const pupil = document.getElementById("pupil");
