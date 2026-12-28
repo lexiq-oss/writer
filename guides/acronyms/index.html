@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>How to use acronyms in LaTeX with fastacro | Lexiq Writer</title>
+<meta name="description" content="Define an acronym once and let LaTeX print the full form the first time and the short form after that, with the fastacro package.">
+<link rel="canonical" href="https://writer.lexiq.app/guides/acronyms/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="How to use acronyms in LaTeX with fastacro | Lexiq Writer">
+<meta property="og:description" content="Define an acronym once and let LaTeX print the full form the first time and the short form after that, with the fastacro package.">
+<meta property="og:url" content="https://writer.lexiq.app/guides/acronyms/">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=0edcc62a">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to write acronyms in LaTeX", "description": "Define an acronym once and let LaTeX print the full form the first time and the short form after that, with the fastacro package.", "url": "https://writer.lexiq.app/guides/acronyms/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://writer.lexiq.app/assets/social-card.png", "author": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}, "publisher": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lexiq Writer", "item": "https://writer.lexiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://writer.lexiq.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Acronyms", "item": "https://writer.lexiq.app/guides/acronyms/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a class=wide href="/#features">Features</a><a href="/guides/">Guides</a><a class="pill" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></nav></div></header>
+<div class="docs wrap"><nav class="side" aria-label="Guides"><ul><li><a href="/guides/">All guides</a></li></ul><h2>Start</h2><ul><li><a href="/guide/">Set up Lexiq Writer</a></li><li><a href="/guides/install-latex/">Install LaTeX</a></li><li><a href="/guides/overleaf-to-local/">Move from Overleaf</a></li></ul><h2>Write</h2><ul><li><a href="/guides/acronyms/" aria-current=page>Acronyms with fastacro</a></li><li><a href="/guides/undefined-citations/">Fix undefined citations</a></li><li><a href="/guides/keyboard-shortcuts/">Keyboard shortcuts</a></li></ul><h2>Submit</h2><ul><li><a href="/guides/submission-checklist/">Submission checklist</a></li></ul><h2>Choose</h2><ul><li><a href="/overleaf-alternative/">Compared with Overleaf</a></li></ul></nav>
+<main id="main" class="doc"><details class="pages"><summary><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>Acronyms with fastacro<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav class="side" aria-label="Guides menu"><ul><li><a href="/guides/">All guides</a></li></ul><h2>Start</h2><ul><li><a href="/guide/">Set up Lexiq Writer</a></li><li><a href="/guides/install-latex/">Install LaTeX</a></li><li><a href="/guides/overleaf-to-local/">Move from Overleaf</a></li></ul><h2>Write</h2><ul><li><a href="/guides/acronyms/" aria-current=page>Acronyms with fastacro</a></li><li><a href="/guides/undefined-citations/">Fix undefined citations</a></li><li><a href="/guides/keyboard-shortcuts/">Keyboard shortcuts</a></li></ul><h2>Submit</h2><ul><li><a href="/guides/submission-checklist/">Submission checklist</a></li></ul><h2>Choose</h2><ul><li><a href="/overleaf-alternative/">Compared with Overleaf</a></li></ul></nav></details>
+<h1>How to write acronyms in LaTeX</h1>
+<p class="lead">Reviewers ask for each abbreviation to be spelled out once. A package can keep track of that, even after you move paragraphs around. This guide uses fastacro, our package, which comes with Lexiq Writer.</p>
+<h2 id="define">Define and use an acronym</h2>
+<p>Load the package, declare each acronym in the preamble, and write <code>\ac</code> where you mean it:</p><div class="code"><pre><code>\documentclass{article}
+\usepackage{fastacro}
+\DeclareAcronym{gpu}{
+  short = GPU,
+  long  = graphics processing unit
+}
+\begin{document}
+We train on two \acp{gpu}. Each \ac{gpu} holds half of the batch.
+\printacronyms
+\end{document}</code></pre></div>
+<p>This prints "We train on two graphics processing units (GPUs). Each GPU holds half of the batch." and then a list of acronyms.</p>
+<h2 id="commands">The commands you need</h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Prints</th></tr></thead><tbody>
+<tr><th scope="row"><code>\ac{gpu}</code></th><td>The full form first, then the short form</td></tr>
+<tr><th scope="row"><code>\acp{gpu}</code></th><td>The same, in the plural</td></tr>
+<tr><th scope="row"><code>\acs{gpu}</code></th><td>Always the short form</td></tr>
+<tr><th scope="row"><code>\acl{gpu}</code></th><td>Always the long form</td></tr>
+<tr><th scope="row"><code>\Ac{gpu}</code></th><td>As <code>\ac</code>, with a capital to start a sentence</td></tr>
+<tr><th scope="row"><code>\printacronyms</code></th><td>The list of acronyms you used</td></tr></tbody></table></div>
+<h2 id="abstract">The abstract</h2>
+<p>Many journals treat the abstract as a separate text, so an acronym must be spelled out there and again in the introduction. Put <code>\acresetall</code> after the abstract to start over.</p>
+<h2 id="switch">If you use acro</h2>
+<p>fastacro has the same commands as version 3 of the acro package. Change <code>\usepackage{acro}</code> to <code>\usepackage{fastacro}</code> and keep the rest. In our test, a 30-page document with 100 acronyms went from 17.1 seconds to 0.7 seconds per run. <a href="https://fastacro.lexiq.app/#speed">How we measured it</a></p>
+<h2 id="elsewhere">Sending the paper to someone else</h2>
+<p>fastacro is built into Lexiq Writer from version 0.0.1-beta. It is not part of TeX Live yet, so other computers need the file. When you download a project as a ZIP from Writer, the file is included. In another editor or on Overleaf, <a href="https://fastacro.lexiq.app/#install">download <code>fastacro.sty</code></a> and put it next to your main file.</p>
+<p>The <a href="https://fastacro.lexiq.app/fastacro-doc.pdf">manual</a> covers lists, links, citations and page numbers.</p>
+<section class="next"><h2>It is already in the app</h2><p>Lexiq Writer suggests the acronym commands while you type, and compiles them without installing anything.</p><p><a class="button" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download Lexiq Writer</span></a></p></section>
+<p class="crumbs" style="margin-top:48px">Updated December 28, 2026. Found a mistake? <a href="https://github.com/lexiq-oss/writer/issues/new/choose">Tell us</a>.</p>
+<nav class="turn" aria-label="Next and previous guide"><a rel="prev" href="/guides/overleaf-to-local/"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Move from Overleaf</span></a><a rel="next" href="/guides/undefined-citations/"><span>Fix undefined citations</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></nav></main>
+<aside class="here"><h2>On this page</h2><ul><li><a href="#define">Define and use an acronym</a></li><li><a href="#commands">The commands you need</a></li><li><a href="#abstract">The abstract</a></li><li><a href="#switch">If you use acro</a></li><li><a href="#elsewhere">Sending the paper to someone else</a></li></ul></aside></div>
+<script src="/docs.js?v=b792fbee" defer></script>
+<footer class="foot"><div class="wrap">
+<div class="us"><a class="logo" href="https://lexiq.app"><img src="/assets/lexiq-on-dark.svg" alt="Lexiq"></a><p>Tools for people who write.</p><a class="gh" href="https://github.com/lexiq-oss"><svg class="i os" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>lexiq-oss</span></a></div>
+<nav aria-label="Footer"><div><h2>Products</h2><ul><li><a href="/">Lexiq Writer</a></li><li><a href="https://fastacro.lexiq.app">fastacro</a></li><li><a href="/guide/#lex">Lexiq CLI</a></li></ul></div><div><h2>Learn</h2><ul><li><a href="/guide/">Set up Writer</a></li><li><a href="/guides/">All guides</a></li><li><a href="/guides/install-latex/">Install LaTeX</a></li><li><a href="/overleaf-alternative/">Writer and Overleaf</a></li></ul></div><div><h2>Help</h2><ul><li><a href="https://github.com/lexiq-oss/writer/issues/new/choose">Report a problem</a></li><li><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a></li><li><a href="https://github.com/lexiq-oss/writer/security/advisories/new">Report a security issue</a></li></ul></div><div><h2>Lexiq</h2><ul><li><a href="https://lexiq.app/">About</a></li><li><a href="https://lexiq.app/brand/">Brand</a></li><li><a href="https://lexiq.app/privacy/">Privacy</a></li><li><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">Writer license</a></li></ul></div></nav>
+<p class="end">© 2026 Lexiq</p></div></footer>
+</body>
+</html>

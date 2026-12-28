@@ -14,3 +14,14 @@ for (const block of document.querySelectorAll(".code")) {
   });
   block.append(button);
 }
+
+// Marks the section being read in the list on the right.
+const items = [...document.querySelectorAll(".here a")];
+const heads = items.map((a) => document.getElementById(a.hash.slice(1)));
+function mark() {
+  let at = 0;
+  heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) at = i; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) at = heads.length - 1;
+  items.forEach((a, i) => a.classList.toggle("on", i === at));
+}
+if (items.length) { mark(); addEventListener("scroll", mark, { passive: true }); }
