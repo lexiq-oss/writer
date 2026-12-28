@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup guide
+    url: https://writer.lexiq.app/guide/
+    about: Installing the app, setting up TeX and importing a project.
+  - name: Security problem
+    url: https://github.com/lexiq-oss/writer/security/advisories/new
+    about: Report it privately.

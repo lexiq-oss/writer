@@ -1,0 +1,11 @@
+name: Request
+description: Something you would like Lexiq Writer to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Describe the writing task. How you work around it today helps too.
+    validations:
+      required: true
