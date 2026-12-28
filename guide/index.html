@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <title>Setup guide | Lexiq Writer</title>
 <meta name="description" content="How to install Lexiq Writer on Mac, Windows or Linux, set up TeX, and start or import a project.">
 <link rel="canonical" href="https://writer.lexiq.app/guide/">
@@ -10,6 +11,7 @@
 <meta property="og:site_name" content="Lexiq Writer">
 <meta property="og:title" content="Setup guide | Lexiq Writer">
 <meta property="og:description" content="How to install Lexiq Writer on Mac, Windows or Linux, set up TeX, and start or import a project.">
+<meta property="og:url" content="https://writer.lexiq.app/guide/">
 <meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -20,8 +22,9 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a href="/#features">Features</a><a href="/guide/" aria-current=page>Guide</a><a href="/#download">Download</a></nav></header>
+<header class="bar"><div class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a class=wide href="/#features">Features</a><a href="/guides/">Guides</a><a class="pill" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></nav></div></header>
 <main id="main" class="doc wrap">
+<p class="crumbs"><a href="/">Lexiq Writer</a> / Setup</p>
 <h1>Set up Lexiq Writer</h1>
 <p class="lead">From download to a first PDF. If TeX is already on your computer, this takes a few minutes.</p>
 <ul class="toc"><li><a href="#install">Install the app</a></li><li><a href="#first-open">Open it the first time</a></li><li><a href="#tex">Install TeX</a></li><li><a href="#project">Start or import a project</a></li><li><a href="#ai">Connect an AI assistant</a></li><li><a href="#lex">Open projects from a terminal</a></li><li><a href="#updates">Updates</a></li><li><a href="#remove">Remove the app</a></li></ul>
@@ -40,7 +43,7 @@
 <p>Only do this for a file from this site or its <a href="https://github.com/lexiq-oss/writer/releases">release page</a>. Each release lists checksums in <code>SHA256SUMS.txt</code>.</p>
 
 <h2 id="tex">Install TeX</h2>
-<p>Writer makes PDFs with the TeX on your computer. It looks for one when it starts and shows the steps if there is none. Any of these work:</p>
+<p>Writer makes PDFs with the TeX on your computer. It looks for one when it starts and shows the steps if there is none. Any of these work, and <a href="/guides/install-latex/">this guide</a> helps you pick one:</p>
 <ul><li><a href="https://yihui.org/tinytex/">TinyTeX</a> is small, and Writer adds missing packages to it as you compile.</li>
 <li><a href="https://tug.org/mactex/">MacTeX</a> or <a href="https://tug.org/texlive/">TeX Live</a> include nearly every package.</li>
 <li><a href="https://miktex.org/">MiKTeX</a> works on Windows. Turn on automatic package installation in MiKTeX Console.</li></ul>
@@ -67,6 +70,6 @@ lex paper.tex                # import a .tex file or a ZIP</code></pre>
 <h2 id="help">Something not working?</h2>
 <p><a href="https://github.com/lexiq-oss/writer/issues/new/choose">Open an issue</a> with your app version and system. Issues are public, so leave out unpublished work and keys.</p>
 </main>
-<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="/guide/">Setup</a><a href="/guides/">Guides</a><a href="/overleaf-alternative/">Compared with Overleaf</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
 </body>
 </html>

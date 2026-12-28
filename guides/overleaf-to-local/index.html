@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>How to move an Overleaf project to your computer | Lexiq Writer</title>
+<meta name="description" content="Download an Overleaf project as a ZIP, compile it with the same engine on your computer, and fix what differs.">
+<link rel="canonical" href="https://writer.lexiq.app/guides/overleaf-to-local/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="How to move an Overleaf project to your computer | Lexiq Writer">
+<meta property="og:description" content="Download an Overleaf project as a ZIP, compile it with the same engine on your computer, and fix what differs.">
+<meta property="og:url" content="https://writer.lexiq.app/guides/overleaf-to-local/">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to move an Overleaf project to your computer", "description": "Download an Overleaf project as a ZIP, compile it with the same engine on your computer, and fix what differs.", "url": "https://writer.lexiq.app/guides/overleaf-to-local/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://writer.lexiq.app/assets/social-card.png", "author": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}, "publisher": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lexiq Writer", "item": "https://writer.lexiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://writer.lexiq.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Move from Overleaf", "item": "https://writer.lexiq.app/guides/overleaf-to-local/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a class=wide href="/#features">Features</a><a href="/guides/">Guides</a><a class="pill" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></nav></div></header>
+<main id="main" class="doc wrap"><p class="crumbs"><a href="/">Lexiq Writer</a> / <a href="/guides/">Guides</a></p>
+<h1>How to move an Overleaf project to your computer</h1>
+<p class="lead">An Overleaf project is a folder of ordinary LaTeX files. You can download it, compile it on your own computer, and upload it again later if you need to.</p>
+<h2 id="download">1. Download the source</h2>
+<p>In the Overleaf project, open the File menu, choose Download, then Download as source (.zip). From your list of projects, use the Download .zip file button instead. The ZIP has the source files but not the PDF. <a href="https://docs.overleaf.com/managing-projects-and-files/downloading-a-project">Overleaf's own instructions</a></p>
+<h2 id="settings">2. Note two settings</h2>
+<p>The ZIP does not carry your project settings, so look them up before you leave:</p><ul><li>The compiler: pdfLaTeX, XeLaTeX or LuaLaTeX.</li><li>The main document, if the project has more than one.</li></ul>
+<h2 id="tex">3. Install TeX</h2>
+<p>Overleaf runs TeX Live on its servers. On your computer you need your own copy. <a href="/guides/install-latex/">How to install LaTeX</a></p>
+<h2 id="compile">4. Compile it</h2>
+<p>In Lexiq Writer, import the ZIP from the home screen and press Compile. In a terminal, unpack it, go to the folder and run the line for your compiler:</p><div class="code"><pre><code>latexmk -pdf main.tex        # pdfLaTeX
+latexmk -xelatex main.tex    # XeLaTeX
+latexmk -lualatex main.tex   # LuaLaTeX</code></pre></div>
+<h2 id="differences">5. Fix what differs</h2>
+<ul><li><b>A package is missing.</b> Install it. Writer does this for you with TinyTeX and TeX Live.</li><li><b>A font is missing.</b> XeLaTeX and LuaLaTeX can use fonts that exist on Overleaf's servers but not on your computer. Install the font, or put its files in the project.</li><li><b>File names differ in capitals.</b> Overleaf runs on Linux, where <code>Fig1.pdf</code> and <code>fig1.pdf</code> are two files. On most Macs and on Windows they are one. Keep the names exact so the paper still builds in both places.</li></ul>
+<h2 id="together">Working with co-authors who stay on Overleaf</h2>
+<p>If someone on the project has a paid Overleaf plan, its Git integration lets you pull and push from your computer. Without that, agree on who holds the current copy and send ZIPs. For daily work in the same paragraph, staying on Overleaf is simpler.</p>
+<section class="next"><h2>Open the ZIP in Writer</h2><p>Sources, figures and bibliography arrive together, in a folder you can back up or put in Git.</p><p><a class="button" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download Lexiq Writer</span></a></p></section>
+<p class="crumbs" style="margin-top:48px">Updated December 28, 2026. Found a mistake? <a href="https://github.com/lexiq-oss/writer/issues/new/choose">Tell us</a>.</p></main>
+<script src="/copy.js" defer></script>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="/guide/">Setup</a><a href="/guides/">Guides</a><a href="/overleaf-alternative/">Compared with Overleaf</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>

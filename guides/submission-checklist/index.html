@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>LaTeX checklist before you submit a paper | Lexiq Writer</title>
+<meta name="description" content="What to check in a LaTeX manuscript before submission: references, figures, bibliography, anonymity and the files you upload.">
+<link rel="canonical" href="https://writer.lexiq.app/guides/submission-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="LaTeX checklist before you submit a paper | Lexiq Writer">
+<meta property="og:description" content="What to check in a LaTeX manuscript before submission: references, figures, bibliography, anonymity and the files you upload.">
+<meta property="og:url" content="https://writer.lexiq.app/guides/submission-checklist/">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A checklist before you submit a LaTeX paper", "description": "What to check in a LaTeX manuscript before submission: references, figures, bibliography, anonymity and the files you upload.", "url": "https://writer.lexiq.app/guides/submission-checklist/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://writer.lexiq.app/assets/social-card.png", "author": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}, "publisher": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lexiq Writer", "item": "https://writer.lexiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://writer.lexiq.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Submission checklist", "item": "https://writer.lexiq.app/guides/submission-checklist/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a class=wide href="/#features">Features</a><a href="/guides/">Guides</a><a class="pill" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></nav></div></header>
+<main id="main" class="doc wrap"><p class="crumbs"><a href="/">Lexiq Writer</a> / <a href="/guides/">Guides</a></p>
+<h1>A checklist before you submit a LaTeX paper</h1>
+<p class="lead">Reviewers notice a [?] on page two. This list covers the mistakes that are quick to fix the day before a deadline and awkward to explain after it.</p>
+<h2 id="build">Build from scratch</h2>
+<ul><li>Delete the build files and compile again. A paper that only builds with yesterday's leftovers will fail on the journal's server.</li><li>Read the warnings. Search the log for <code>undefined</code> and <code>multiply defined</code>.</li><li>Look for text running into the margin. LaTeX reports each case as an overfull box.</li></ul><div class="code"><pre><code>latexmk -C main.tex
+latexmk -pdf main.tex
+grep -iE &quot;undefined|multiply|overfull&quot; main.log</code></pre></div>
+<h2 id="figures">Figures, tables and labels</h2>
+<ul><li>The text mentions every figure and table, in order.</li><li><code>\label</code> comes after <code>\caption</code>.</li><li>Plots are PDF or another vector format. Photos are sharp at the printed size.</li><li>Print one page in grey. If two lines look the same, change a marker or a dash.</li></ul>
+<h2 id="references">References</h2>
+<ul><li>Every citation resolves, and no entry appears twice under two keys.</li><li>Each entry has the authors, year and venue. Preprints that have since been published cite the published version.</li><li>Capitals that matter in titles are in braces, such as <code>{DNA}</code> or <code>{Bayesian}</code>. Many styles make the rest lower case.</li><li>Open the source for each claim you lean on, and check that it says what your sentence says.</li></ul>
+<h2 id="text">The text</h2>
+<ul><li>Search for TODO, FIXME, XXX and "citation needed".</li><li>Numbers in the abstract match the tables.</li><li>Each abbreviation is spelled out once, where it first appears.</li></ul>
+<h2 id="blind">If the review is anonymous</h2>
+<ul><li>Remove names, affiliations, acknowledgements and grant numbers.</li><li>Write about your earlier work in the third person.</li><li>Check links to code and data, and the author field in the PDF's properties.</li></ul>
+<h2 id="upload">The upload</h2>
+<ul><li>Page and word limits, margins and the template version match this year's instructions.</li><li>The ZIP holds every file the paper loads, and nothing else. Comments in <code>.tex</code> files are readable by anyone who gets the source.</li><li>Include the <code>.bbl</code> file if the venue does not run BibTeX for you.</li><li>Open the final PDF on another computer and page through it once.</li></ul>
+<section class="next"><h2>Let the app do the first pass</h2><p>Lexiq Writer checks labels, citations, bibliography entries, missing files, large images and leftover TODOs while you write. Each result links to its line.</p><p><a class="button" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download Lexiq Writer</span></a></p></section>
+<p class="crumbs" style="margin-top:48px">Updated December 28, 2026. Found a mistake? <a href="https://github.com/lexiq-oss/writer/issues/new/choose">Tell us</a>.</p></main>
+<script src="/copy.js" defer></script>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="/guide/">Setup</a><a href="/guides/">Guides</a><a href="/overleaf-alternative/">Compared with Overleaf</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>

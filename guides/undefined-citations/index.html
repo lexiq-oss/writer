@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Citation undefined in LaTeX? How to fix [?] | Lexiq Writer</title>
+<meta name="description" content="Why LaTeX prints [?] or a bold key instead of a citation, and the six causes to check in order.">
+<link rel="canonical" href="https://writer.lexiq.app/guides/undefined-citations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="Citation undefined in LaTeX? How to fix [?] | Lexiq Writer">
+<meta property="og:description" content="Why LaTeX prints [?] or a bold key instead of a citation, and the six causes to check in order.">
+<meta property="og:url" content="https://writer.lexiq.app/guides/undefined-citations/">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to fix undefined citations in LaTeX", "description": "Why LaTeX prints [?] or a bold key instead of a citation, and the six causes to check in order.", "url": "https://writer.lexiq.app/guides/undefined-citations/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://writer.lexiq.app/assets/social-card.png", "author": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}, "publisher": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lexiq Writer", "item": "https://writer.lexiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://writer.lexiq.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Undefined citations", "item": "https://writer.lexiq.app/guides/undefined-citations/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a class=wide href="/#features">Features</a><a href="/guides/">Guides</a><a class="pill" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></nav></div></header>
+<main id="main" class="doc wrap"><p class="crumbs"><a href="/">Lexiq Writer</a> / <a href="/guides/">Guides</a></p>
+<h1>How to fix undefined citations in LaTeX</h1>
+<p class="lead">You compiled, and the PDF says [?] where a citation should be. LaTeX could not match your <code>\cite</code> to an entry. Check these causes in order. The first two explain most cases.</p>
+<h2 id="run-again">1. The bibliography step did not run</h2>
+<p>A citation needs several passes. LaTeX writes down which keys you cited, BibTeX or Biber looks them up, and then LaTeX runs twice more to put them in the text. Running <code>pdflatex</code> once is not enough. Let <code>latexmk</code> do the counting:</p><div class="code"><pre><code>latexmk -pdf main.tex</code></pre></div>
+<h2 id="key">2. The key does not match</h2>
+<p>The text inside <code>\cite{...}</code> must equal the key on the first line of the entry. Look for a typo or a stray space, and treat capitals as different letters: <code>\cite{smith2020}</code> may not find <code>Smith2020</code>.</p><div class="code"><pre><code>@article{smith2020,
+  author  = {Smith, Jane and Lee, Min},
+  title   = {An example title},
+  journal = {Journal of Examples},
+  year    = {2020}
+}</code></pre></div>
+<h2 id="file">3. LaTeX never loads your .bib file</h2>
+<p>With plain BibTeX or natbib, the document needs both lines, and the file name goes without its ending:</p><div class="code"><pre><code>\bibliographystyle{plain}
+\bibliography{references}</code></pre></div>
+<p>With biblatex, the file goes in the preamble, this time with its ending, and the list prints where you ask for it:</p><div class="code"><pre><code>\usepackage{biblatex}
+\addbibresource{references.bib}
+% ... at the end of the paper
+\printbibliography</code></pre></div>
+<h2 id="biber">4. The wrong tool ran</h2>
+<p>biblatex uses Biber unless you tell it otherwise. If your editor runs BibTeX, every citation stays undefined. Either switch the editor to Biber, or load the package with <code>backend=bibtex</code>. <code>latexmk</code> picks the right one for you.</p>
+<h2 id="syntax">5. An entry is broken</h2>
+<p>A missing comma or brace can make BibTeX skip an entry and sometimes the ones after it. Open the <code>.blg</code> file next to your PDF. It names the line where reading failed.</p>
+<h2 id="stale">6. Old build files are in the way</h2>
+<p>After you switch between BibTeX and biblatex, leftover files can keep the error alive. Clear them and build again:</p><div class="code"><pre><code>latexmk -C main.tex
+latexmk -pdf main.tex</code></pre></div>
+<h2 id="refs">When you see ?? instead</h2>
+<p>Two question marks come from <code>\ref</code>, not <code>\cite</code>. The label is missing, misspelled, or LaTeX has run only once. In a figure or table, put <code>\label</code> after <code>\caption</code>. Before it, the reference shows the section number instead.</p>
+<section class="next"><h2>Catch these while you write</h2><p>Lexiq Writer lists every undefined citation and label with a link to its line. When only the capitals differ, it suggests the key you meant.</p><p><a class="button" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download Lexiq Writer</span></a></p></section>
+<p class="crumbs" style="margin-top:48px">Updated December 28, 2026. Found a mistake? <a href="https://github.com/lexiq-oss/writer/issues/new/choose">Tell us</a>.</p></main>
+<script src="/copy.js" defer></script>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="/guide/">Setup</a><a href="/guides/">Guides</a><a href="/overleaf-alternative/">Compared with Overleaf</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>

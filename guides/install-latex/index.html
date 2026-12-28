@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>How to install LaTeX on Mac, Windows and Linux | Lexiq Writer</title>
+<meta name="description" content="Pick between TinyTeX, MacTeX, TeX Live and MiKTeX, install it, and check that it works.">
+<link rel="canonical" href="https://writer.lexiq.app/guides/install-latex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="How to install LaTeX on Mac, Windows and Linux | Lexiq Writer">
+<meta property="og:description" content="Pick between TinyTeX, MacTeX, TeX Live and MiKTeX, install it, and check that it works.">
+<meta property="og:url" content="https://writer.lexiq.app/guides/install-latex/">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to install LaTeX on Mac, Windows and Linux", "description": "Pick between TinyTeX, MacTeX, TeX Live and MiKTeX, install it, and check that it works.", "url": "https://writer.lexiq.app/guides/install-latex/", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://writer.lexiq.app/assets/social-card.png", "author": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}, "publisher": {"@type": "Organization", "name": "Lexiq", "url": "https://lexiq.app"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lexiq Writer", "item": "https://writer.lexiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://writer.lexiq.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "Install LaTeX", "item": "https://writer.lexiq.app/guides/install-latex/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a class=wide href="/#features">Features</a><a href="/guides/">Guides</a><a class="pill" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</a></nav></div></header>
+<main id="main" class="doc wrap"><p class="crumbs"><a href="/">Lexiq Writer</a> / <a href="/guides/">Guides</a></p>
+<h1>How to install LaTeX on Mac, Windows and Linux</h1>
+<p class="lead">LaTeX is not one program. You install a TeX distribution, which holds the compilers and packages, and then use any editor you like. Here is which one to pick.</p>
+<h2 id="which">Which distribution to pick</h2>
+<div class="table"><table><thead><tr><th scope="col">Distribution</th><th scope="col">Systems</th><th scope="col">Pick it if</th></tr></thead><tbody>
+<tr><th scope="row">TinyTeX</th><td>Mac, Windows, Linux</td><td>You want a small install without administrator rights. Packages are added as you need them.</td></tr>
+<tr><th scope="row">MacTeX</th><td>Mac</td><td>You want nearly every package at once and have several gigabytes free.</td></tr>
+<tr><th scope="row">TeX Live</th><td>Windows, Linux</td><td>The same collection as MacTeX, for the other systems.</td></tr>
+<tr><th scope="row">MiKTeX</th><td>Windows, Mac, Linux</td><td>You are on Windows and want missing packages to install while you compile.</td></tr></tbody></table></div>
+<p>If you are unsure, start with TinyTeX. You can switch later without changing your paper.</p>
+<h2 id="mac">Install LaTeX on a Mac</h2>
+<p>For TinyTeX, open Terminal and run:</p><div class="code"><pre><code>curl -sL &quot;https://tinytex.yihui.org/install-bin-unix.sh&quot; | sh</code></pre></div>
+<p>For the full collection, download the installer from <a href="https://tug.org/mactex/">tug.org/mactex</a>. If you use Homebrew, this installs it without the extra apps:</p><div class="code"><pre><code>brew install --cask mactex-no-gui</code></pre></div>
+<h2 id="windows">Install LaTeX on Windows</h2>
+<p>For TinyTeX, save <a href="https://yihui.org/tinytex/">the Windows script from its website</a> and double-click it. For MiKTeX, download the <a href="https://miktex.org/download">Basic Installer</a> and run it. When it asks about installing missing packages on the fly, choose Yes. Otherwise a compile can stop at the first package you don't have.</p>
+<p>Lexiq Writer, like many LaTeX editors, builds with <code>latexmk</code>. That is a Perl script, so MiKTeX on Windows also needs Perl. <a href="https://strawberryperl.com/">Strawberry Perl</a> works.</p>
+<h2 id="linux">Install LaTeX on Linux</h2>
+<p>On Ubuntu and Debian, this covers most papers:</p><div class="code"><pre><code>sudo apt install texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra texlive-science biber latexmk</code></pre></div>
+<p>To get everything, install <code>texlive-full</code> instead. It is large. The versions in your system's packages can be a year or two old. If a journal template needs something newer, use the installer from <a href="https://tug.org/texlive/">tug.org/texlive</a> or TinyTeX.</p>
+<h2 id="check">Check that it works</h2>
+<p>Open a new terminal window, so that it picks up the change, and run:</p><div class="code"><pre><code>pdflatex --version
+latexmk --version</code></pre></div>
+<p>Both should print a version. Then save this as <code>test.tex</code>:</p><div class="code"><pre><code>\documentclass{article}
+\begin{document}
+It works: $e^{i\pi} + 1 = 0$.
+\end{document}</code></pre></div>
+<p>Run <code>latexmk -pdf test.tex</code> in the same folder. You should get <code>test.pdf</code>.</p>
+<h2 id="problems">If something goes wrong</h2>
+<h3>"command not found" or "not recognized"</h3><p>The terminal can't find TeX. Close it and open a new one. If that doesn't help, the TeX folder is missing from your <code>PATH</code>. MacTeX puts its programs in <code>/Library/TeX/texbin</code>.</p>
+<h3>"File 'something.sty' not found"</h3><p>A package is missing. With TinyTeX or TeX Live, find which package holds the file and install it:</p><div class="code"><pre><code>tlmgr search --global --file &quot;/something.sty&quot;
+tlmgr install package-name</code></pre></div>
+<p>If your Linux distribution installed TeX Live, use its own package manager instead of <code>tlmgr</code>.</p>
+<section class="next"><h2>Then pick an editor</h2><p>Lexiq Writer finds the TeX you installed and compiles with it. With TinyTeX and TeX Live it also installs missing packages for you.</p><p><a class="button" href="/#download"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>Download Lexiq Writer</span></a></p></section>
+<p class="crumbs" style="margin-top:48px">Updated December 28, 2026. Found a mistake? <a href="https://github.com/lexiq-oss/writer/issues/new/choose">Tell us</a>.</p></main>
+<script src="/copy.js" defer></script>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="/guide/">Setup</a><a href="/guides/">Guides</a><a href="/overleaf-alternative/">Compared with Overleaf</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>
