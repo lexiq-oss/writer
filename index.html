@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexiq Writer | A desktop LaTeX editor for papers</title>
+<meta name="description" content="A free desktop app for writing papers in LaTeX. Source, PDF, references and submission checks in one window, with your project in an ordinary folder.">
+<link rel="canonical" href="https://writer.lexiq.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="Lexiq Writer | A desktop LaTeX editor for papers">
+<meta property="og:description" content="A free desktop app for writing papers in LaTeX. Source, PDF, references and submission checks in one window, with your project in an ordinary folder.">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/writer.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Lexiq Writer", "url": "https://writer.lexiq.app", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS, Windows, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero"><header class="top wrap"><a class="logo" href="/"><img src="/assets/logo-white.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a href="/#features">Features</a><a href="/guide/">Guide</a><a href="/#download">Download</a></nav></header>
+<div class="wrap intro">
+<h1>Write your paper in LaTeX, on your own computer</h1>
+<p class="lead">Source, PDF, references and submission checks in one window. Free while in beta.</p>
+<p class="cta"><a class="button" id="get" href="#download">Download the beta</a> <a class="alt" href="#download">All downloads</a></p>
+</div></div>
+<main id="main">
+<div class="wrap stage"><figure class="window">
+<svg width="0" height="0" aria-hidden="true"><clipPath id="turned" clipPathUnits="objectBoundingBox"><path d="M0 0H1V0.70833Q1.00000 0.73056 0.98611 0.73194C0.94618 0.73889 0.91319 0.73889 0.88542 0.75000C0.85764 0.76111 0.85069 0.77222 0.84375 0.81667C0.83681 0.86111 0.83681 0.91389 0.83247 0.97778Q0.83160 1.00000 0.81771 1.00000H0Z"/></clipPath></svg>
+<picture><source media="(prefers-color-scheme: dark)" srcset="/assets/workspace-dark-1200.webp 1200w, /assets/workspace-dark.webp 2400w" sizes="(max-width: 1240px) 94vw, 1112px"><img src="/assets/workspace-light.webp" srcset="/assets/workspace-light-1200.webp 1200w, /assets/workspace-light.webp 2400w" sizes="(max-width: 1240px) 94vw, 1112px" alt="Lexiq Writer with a paper's LaTeX source in the middle, its files and outline on the left and the finished PDF on the right" width="2400" height="1500" fetchpriority="high"></picture>
+<svg class="peel" viewBox="0 0 1440 900" aria-hidden="true"><path transform="translate(850.0 310.0) scale(1.25)" fill="#ffb59e" d="M456 303C410 306 380 306 352 312C324 318 318 324 312 352C306 380 306 410 303 456Q303 470 316 466C384 444 444 384 466 316Q470 303 456 303Z"/></svg>
+</figure></div>
+
+<section class="wrap ask" id="features">
+<div class="ask-text"><h2>Ask for an edit. Decide what stays.</h2>
+<p>The assistant can read your whole project. It answers questions, suggests edits and explains build errors. Every change comes to you first, and nothing in the file moves until you accept it.</p>
+<p>Use the Claude Code or Codex you already have, or your own API key. If you never turn it on, Writer works the same without it.</p></div>
+<div class="crop"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/assistant-dark.webp"><img src="/assets/assistant-light.webp" alt="The assistant suggesting a shorter sentence for the abstract" width="796" height="1115"></picture></div>
+</section>
+
+<section class="wrap pair">
+<div><h2>References that exist</h2><p>Search Crossref, OpenAlex, Semantic Scholar, DBLP, Europe PMC and arXiv from the sidebar. Entries come straight from those records and are never written by AI. Writer marks the ones you have not cited.</p><div class="crop"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/references-dark.webp"><img src="/assets/references-light.webp" alt="The references panel with paper search and a library of three books, two marked unused" width="600" height="1370"></picture></div></div>
+<div><h2>A checklist before you submit</h2><p>Writer checks for undefined labels, missing citations, incomplete bibliography entries and leftover TODOs while you write. For a deeper look, a detailed review compares each cited sentence with its source.</p><div class="crop"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/checklist-dark.webp"><img src="/assets/checklist-light.webp" alt="The submission checklist with eleven checks passed" width="600" height="1084"></picture></div></div>
+</section>
+
+<section class="files"><div class="wrap">
+<div><h2>Your project is a folder</h2>
+<p>Open it in another editor, back it up, or put it in Git. If you stop using Writer, your paper is still sitting there in ordinary files.</p>
+<p>You don't need an account, and we never see your work. The app goes online for things like updates, reference searches and the AI provider you pick. <a href="https://lexiq.app/privacy/">What it connects to</a></p></div>
+<pre aria-label="Files in an example project">Gaussian integral/
+  main.tex          <span>your paper</span>
+  references.bib    <span>your bibliography</span>
+  figures/          <span>your figures</span>
+  .lexiq/           <span>versions and build files</span></pre>
+</div></section>
+
+<section class="wrap more"><h2>Also in the window</h2><dl><div><dt>Two-way jumps</dt><dd>Click a place in the PDF to find its line in the source, or go from the source to the page.</dd></div><div><dt>A visual editor</dt><dd>Edit headings, math, tables and images in place, in LaTeX and in Markdown. The file underneath stays plain text.</dd></div><div><dt>Errors in plain words</dt><dd>Build errors link to the line that caused them. Missing TeX Live and TinyTeX packages install on their own.</dd></div><div><dt>Versions</dt><dd>Name a version before a big revision, compare it with today's draft, and restore a file or the whole project.</dd></div><div><dt>Git and GitHub</dt><dd>Commit, push and pull with the Git already on your computer.</dd></div><div><dt>A terminal</dt><dd>Run your analysis scripts in the project folder without leaving the window.</dd></div><div><dt>Zotero</dt><dd>Search your own library and add entries to the project's bibliography.</dd></div><div><dt>Overleaf imports</dt><dd>Open a ZIP exported from Overleaf. Sources, figures and bibliography arrive together.</dd></div></dl></section>
+
+<section class="wrap get" id="download">
+<div class="get-text">
+<svg class="mark" viewBox="40 40 432 432" aria-hidden="true"><path fill="#8976cd" d="M156 40H356A116 116 0 0 1 472 156V262Q472 278 456 279C410 284 372 284 340 292C308 300 300 308 292 340C284 372 284 410 279 456Q278 472 262 472H156A116 116 0 0 1 40 356V156A116 116 0 0 1 156 40Z"/><circle cx="208" cy="208" r="92" fill="#fff"/><g id="pupil" fill="#2e2159"><path transform="translate(207 207) rotate(-45) scale(1.12)" fill-rule="evenodd" d="M-20 -58H20Q26 -58 27 -52C30 -32 43 -20 43 -2C43 20 17 40 3 62Q0 66 -3 62C-17 40 -43 20 -43 -2C-43 -20 -30 -32 -27 -52Q-26 -58 -20 -58ZM-4 9.2A10 10 0 1 1 4 9.2V42H-4Z"/></g><path fill="#ffb59e" d="M456 303C410 306 380 306 352 312C324 318 318 324 312 352C306 380 306 410 303 456Q303 470 316 466C384 444 444 384 466 316Q470 303 456 303Z"/></svg>
+<h2>Download Lexiq Writer</h2>
+<p id="version">Free beta for Mac, Windows and Linux.</p>
+<p>You need TeX Live, MacTeX, MiKTeX or TinyTeX to make PDFs. Writer looks for one and helps if it is missing.</p></div>
+<div><ul class="dl"><li><a href="https://github.com/lexiq-oss/writer/releases/latest" data-file="-arm64.dmg"><span class="sys">Mac, Apple silicon</span><span class="req">M1 or later</span><span class="ext">Download .dmg</span><span class="size"></span></a></li><li><a href="https://github.com/lexiq-oss/writer/releases/latest" data-file="-x64.dmg"><span class="sys">Mac, Intel</span><span class="req"></span><span class="ext">Download .dmg</span><span class="size"></span></a></li><li><a href="https://github.com/lexiq-oss/writer/releases/latest" data-file="-windows-x64.exe"><span class="sys">Windows</span><span class="req">10 or 11, 64-bit</span><span class="ext">Download .exe</span><span class="size"></span></a></li><li><a href="https://github.com/lexiq-oss/writer/releases/latest" data-file="-linux-amd64.deb"><span class="sys">Ubuntu and Debian</span><span class="req">64-bit</span><span class="ext">Download .deb</span><span class="size"></span></a></li><li><a href="https://github.com/lexiq-oss/writer/releases/latest" data-file="-linux-x64.tar.gz"><span class="sys">Other Linux</span><span class="req">64-bit</span><span class="ext">Download .tar.gz</span><span class="size"></span></a></li></ul>
+<p class="note">The beta is not signed by Apple or Microsoft yet, so your system will ask before opening it. <a href="/guide/#first-open">How to open it</a></p></div>
+</section>
+</main>
+<script src="/writer.js" defer></script>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>
