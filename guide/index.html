@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide | Lexiq Writer</title>
+<meta name="description" content="How to install Lexiq Writer on Mac, Windows or Linux, set up TeX, and start or import a project.">
+<link rel="canonical" href="https://writer.lexiq.app/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexiq Writer">
+<meta property="og:title" content="Setup guide | Lexiq Writer">
+<meta property="og:description" content="How to install Lexiq Writer on Mac, Windows or Linux, set up TeX, and start or import a project.">
+<meta property="og:image" content="https://writer.lexiq.app/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap"><a class="logo" href="/"><img class="only-light" src="/assets/logo.svg" alt="Lexiq Writer"><img class="only-dark" src="/assets/logo-dark.svg" alt="Lexiq Writer"></a><nav aria-label="Main"><a href="/#features">Features</a><a href="/guide/" aria-current=page>Guide</a><a href="/#download">Download</a></nav></header>
+<main id="main" class="doc wrap">
+<h1>Set up Lexiq Writer</h1>
+<p class="lead">From download to a first PDF. If TeX is already on your computer, this takes a few minutes.</p>
+<ul class="toc"><li><a href="#install">Install the app</a></li><li><a href="#first-open">Open it the first time</a></li><li><a href="#tex">Install TeX</a></li><li><a href="#project">Start or import a project</a></li><li><a href="#ai">Connect an AI assistant</a></li><li><a href="#lex">Open projects from a terminal</a></li><li><a href="#updates">Updates</a></li><li><a href="#remove">Remove the app</a></li></ul>
+
+<h2 id="install">Install the app</h2>
+<p>Get the file for your system from the <a href="/#download">download section</a>.</p>
+<ul><li><b>Mac:</b> open the <code>.dmg</code> and drag Lexiq Writer to Applications. Pick Apple silicon for an M1 or later. The Apple menu's About This Mac tells you which chip you have.</li>
+<li><b>Windows:</b> run the <code>.exe</code> installer.</li>
+<li><b>Ubuntu or Debian:</b> run <code>sudo apt install ./lexiq-writer-*.deb</code> in the folder you downloaded to.</li>
+<li><b>Other Linux:</b> unpack the <code>.tar.gz</code> and run <code>lexiq-writer</code> inside it.</li></ul>
+
+<h2 id="first-open">Open it the first time</h2>
+<p>The beta is not signed by Apple or Microsoft yet, so your system asks you to confirm it once.</p>
+<ul><li><b>Mac:</b> open the app and close the warning. Then go to System Settings, Privacy &amp; Security, and choose Open Anyway.</li>
+<li><b>Windows:</b> in the SmartScreen window, choose More info, then Run anyway.</li></ul>
+<p>Only do this for a file from this site or its <a href="https://github.com/lexiq-oss/writer/releases">release page</a>. Each release lists checksums in <code>SHA256SUMS.txt</code>.</p>
+
+<h2 id="tex">Install TeX</h2>
+<p>Writer makes PDFs with the TeX on your computer. It looks for one when it starts and shows the steps if there is none. Any of these work:</p>
+<ul><li><a href="https://yihui.org/tinytex/">TinyTeX</a> is small, and Writer adds missing packages to it as you compile.</li>
+<li><a href="https://tug.org/mactex/">MacTeX</a> or <a href="https://tug.org/texlive/">TeX Live</a> include nearly every package.</li>
+<li><a href="https://miktex.org/">MiKTeX</a> works on Windows. Turn on automatic package installation in MiKTeX Console.</li></ul>
+
+<h2 id="project">Start or import a project</h2>
+<p>On the home screen, create a project from a template, open a folder, or import a ZIP. To move a paper from Overleaf, download its source as a ZIP there and import that file.</p>
+<p>New projects are saved in the <code>Lexiq Writer</code> folder in your home folder. You can change this in Settings. Press Compile to make the PDF.</p>
+
+<h2 id="ai">Connect an AI assistant</h2>
+<p>This is optional. In Settings, choose Claude Code or Codex if one is installed, or add an API key from your provider. Your questions and the parts of the paper they need go to that provider, under its terms and prices.</p>
+
+<h2 id="lex">Open projects from a terminal</h2>
+<p>Install the <code>lex</code> command from Settings. Then:</p>
+<pre><code>lex .                        # open this folder
+lex ~/thesis --name "PhD"    # open a folder under another name
+lex paper.tex                # import a .tex file or a ZIP</code></pre>
+
+<h2 id="updates">Updates</h2>
+<p>Writer checks for a new version when it starts and marks your profile icon when there is one. Nothing installs until you choose it in Settings. On Mac the app replaces itself and reopens. On Windows and Linux it downloads the installer and opens it.</p>
+
+<h2 id="remove">Remove the app</h2>
+<p>Move it to the Trash on Mac, or uninstall it from Settings on Windows and your package manager on Linux. Your project folders stay where they are.</p>
+
+<h2 id="help">Something not working?</h2>
+<p><a href="https://github.com/lexiq-oss/writer/issues/new/choose">Open an issue</a> with your app version and system. Issues are public, so leave out unpublished work and keys.</p>
+</main>
+<footer><div class="wrap"><span>Lexiq makes tools for writing papers in LaTeX.</span><nav aria-label="Footer"><a href="https://lexiq.app">Lexiq</a><a href="https://github.com/lexiq-oss/writer/releases">Release notes</a><a href="https://github.com/lexiq-oss/writer/issues">Report a problem</a><a href="https://github.com/lexiq-oss/writer/blob/main/LICENSE">License</a><a href="https://lexiq.app/privacy/">Privacy</a></nav></div></footer>
+</body>
+</html>
