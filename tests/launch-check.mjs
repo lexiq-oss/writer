@@ -48,6 +48,11 @@ try {
   await win.keyboard.press("Enter");
   await until(() => fs.readFileSync(main, "utf8").includes("% typed by the launch check"), 20_000, "the edit to reach main.tex on disk");
   pass("typing is saved to the .tex file on disk");
+  if (process.env.CHECK_TEX === "1") {
+    await win.keyboard.type("\\RequirePackage{fastacro}");
+    await win.keyboard.press("Enter");
+    await until(() => fs.readFileSync(main, "utf8").includes("\\RequirePackage{fastacro}"), 20_000, "the fastacro line to reach main.tex on disk");
+  }
 
   const output = await win.evaluate((projectId) => new Promise(async (resolve, reject) => {
     const { id } = await window.lexiq.invoke("term:create", { projectId, cols: 80, rows: 24 });
@@ -73,6 +78,10 @@ try {
     await win.keyboard.press(process.platform === "darwin" ? "Meta+Enter" : "Control+Enter");
     await win.waitForSelector('[data-testid="pdf-scroller"] canvas', { timeout: 240_000 });
     pass("LaTeX compiles and the PDF is shown");
+    const build = path.join(workspace, "Launch check", ".lexiq", "build");
+    const loaded = () => fs.readdirSync(build).some((d) => /[\\/]tex[\\/]fastacro[\\/]fastacro\.sty/.test(fs.readFileSync(path.join(build, d, "main.log"), "utf8").replace(/\r?\n/g, "")));
+    await until(loaded, 60_000, "the build log to show the fastacro that ships with the app");
+    pass("the built-in fastacro package loads");
   }
   await win.waitForTimeout(1500);
   await win.screenshot({ path: path.join(shots, "2-editor.png") });
