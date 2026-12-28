@@ -1,15 +1,15 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/images/header-dark.png">
-  <img src=".github/images/header.png" alt="Lexiq Writer">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/logo-on-dark.svg">
+  <img src=".github/images/logo.svg" width="360" alt="Lexiq Writer">
 </picture>
 
 # Lexiq Writer
 
-A desktop app for writing papers in LaTeX. Source and PDF sit side by side, your references and submission checks are in the same window, and every project is an ordinary folder on your computer.
+A free LaTeX editor for Mac, Windows and Linux. Source, PDF, references and submission checks share one window, and every project is an ordinary folder on your computer.
 
-[Website](https://writer.lexiq.app) · [Download](https://github.com/lexiq-oss/writer/releases/latest) · [Setup guide](https://writer.lexiq.app/guide/) · [Report a problem](https://github.com/lexiq-oss/writer/issues/new/choose)
+Website: [writer.lexiq.app](https://writer.lexiq.app). Guides: [writer.lexiq.app/guides](https://writer.lexiq.app/guides/).
 
-> Lexiq Writer is in beta. Keep backups of important work.
+Writer is in beta. Keep backups of important work.
 
 ## Download
 
@@ -38,16 +38,15 @@ You can check a download against `SHA256SUMS.txt` in the same release:
 shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 ```
 
-## What is in this repository
+## Use
 
-This repository holds the installers, the issue tracker and the website. The app's source code is not public.
+The [setup guide](https://writer.lexiq.app/guide/) goes from the download to a first PDF. Our acronym package, [fastacro](https://github.com/lexiq-oss/fastacro), is built in.
 
-| Where | What |
-|---|---|
-| [Releases](https://github.com/lexiq-oss/writer/releases) | Installers, checksums and release notes |
-| [Issues](https://github.com/lexiq-oss/writer/issues) | Bug reports and requests |
-| [`tests/`](tests) | The check every release passes on Windows, Linux and Mac before it is published |
-| [`gh-pages`](https://github.com/lexiq-oss/writer/tree/gh-pages) | The source of [writer.lexiq.app](https://writer.lexiq.app) |
+Found a problem? Please [open an issue](https://github.com/lexiq-oss/writer/issues/new/choose) with your app version and system.
+
+## Source code
+
+The app's source is not public. This repository holds the installers, the issues and the [launch check](tests) that every release passes on Windows, Linux and Mac before it is published.
 
 ## License
 
