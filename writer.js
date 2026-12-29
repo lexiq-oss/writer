@@ -48,7 +48,7 @@ Promise.all([latest(), mine()]).then(([release, own]) => {
 
 // The example edit: accept it, reject it, or put it back.
 const demo = document.querySelector(".demo");
-const says = { open: "An example edit. Try it.", accepted: "Applied.", rejected: "Rejected. Nothing changed." };
+const says = { open: "This is an example. Try it.", accepted: "Applied.", rejected: "Rejected. Nothing changed." };
 demo.addEventListener("click", (e) => {
   const next = e.target.closest("[data-do]")?.dataset.do;
   if (!next) return;
