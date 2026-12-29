@@ -48,6 +48,16 @@ try {
   await win.keyboard.press("Enter");
   await until(() => fs.readFileSync(main, "utf8").includes("% typed by the launch check"), 20_000, "the edit to reach main.tex on disk");
   pass("typing is saved to the .tex file on disk");
+
+  // Type at a person's pace, so saves and the file watcher run between keys, then compare every line with the disk.
+  const lines = Array.from({ length: 24 }, (_, i) => (i % 2 ? `\\typeout{line ${i}}` : `% line ${i} the quick brown fox jumps over`));
+  for (const line of lines) {
+    await win.keyboard.type(line, { delay: 40 });
+    await win.keyboard.press("Enter");
+  }
+  await win.waitForTimeout(4000);
+  assert.deepEqual(fs.readFileSync(main, "utf8").split(/\r?\n/).slice(1, lines.length + 1), lines);
+  pass("no letters are lost when typing at normal speed");
   if (process.env.CHECK_TEX === "1") {
     await win.keyboard.type("\\RequirePackage{fastacro}");
     await win.keyboard.press("Enter");
